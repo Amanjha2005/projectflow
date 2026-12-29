@@ -1,7 +1,9 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import authRoutes from "./routes/auth.js";
 
+if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET is missing in .env");
 const app = express();
 const port = process.env.PORT ?? 4000;
 
@@ -11,5 +13,5 @@ app.use(express.json());
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
-
+app.use("/api/auth", authRoutes);
 app.listen(port, () => console.log(`API on http://localhost:${port}`));
