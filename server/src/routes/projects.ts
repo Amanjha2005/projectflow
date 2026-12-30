@@ -18,8 +18,8 @@ const projectSchema = z.object({
 
 const updateSchema = projectSchema.partial().extend({ archived: z.boolean().optional() });
 
-// only projects in a workspace this user belongs to
-const visibleTo = (userId: string) => ({
+
+export const visibleTo = (userId: string) => ({
   deletedAt: null,
   workspace: { members: { some: { userId } } },
 });
