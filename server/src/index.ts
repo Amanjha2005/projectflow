@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/auth.js";
 import demoRoutes from "./routes/demo.js";
+import projectRoutes from "./routes/projects.js";
 
 if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET is missing in .env");
 const app = express();
@@ -16,4 +17,5 @@ app.get("/api/health", (_req, res) => {
 });
 app.use("/api/auth", authRoutes);
 app.use("/api/demo", demoRoutes);
+app.use("/api/projects", projectRoutes);
 app.listen(port, () => console.log(`API on http://localhost:${port}`));
